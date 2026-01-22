@@ -5,7 +5,7 @@ import Sidebar from '../components/layout/Sidebar';
 import MainPanel from '../components/layout/MainPanel';
 import EditorPanel from '../components/layout/EditorPanel';
 import { snippetsAPI, projectsAPI } from '../services/api';
-import './Dashboard.css';
+import { Moon, Sun, LogOut, Code2 } from 'lucide-react';
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -97,23 +97,39 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="dashboard">
-      <header className="dashboard-header">
-        <div className="header-left">
-          <h1>SaveSnip</h1>
+    <div className="h-screen flex flex-col bg-background text-zinc-100 overflow-hidden">
+      {/* Header */}
+      <header className="h-14 border-b border-white/5 bg-surface/30 backdrop-blur-md flex items-center justify-between px-4 z-10">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center">
+            <Code2 className="w-5 h-5 text-white" />
+          </div>
+          <span className="font-semibold tracking-tight">SaveSnip</span>
         </div>
-        <div className="header-right">
-          <button onClick={toggleTheme} className="btn-icon" title="Toggle theme">
-            {theme === 'dark' ? '☀️' : '🌙'}
+        
+        <div className="flex items-center gap-4">
+          <div className="text-sm text-zinc-400">
+            {user?.name}
+          </div>
+          <div className="h-4 w-[1px] bg-white/10" />
+          <button 
+            onClick={toggleTheme} 
+            className="p-2 hover:bg-white/5 rounded-lg transition-colors text-zinc-400 hover:text-white"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <span className="user-name">{user?.name}</span>
-          <button onClick={logout} className="btn-text">
-            Logout
+          <button 
+            onClick={logout} 
+            className="p-2 hover:bg-white/5 rounded-lg transition-colors text-zinc-400 hover:text-white"
+            title="Logout"
+          >
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      <div className="dashboard-content">
+      {/* Main Content */}
+      <div className="flex-1 flex overflow-hidden">
         <Sidebar
           projects={projects}
           selectedProject={selectedProject}

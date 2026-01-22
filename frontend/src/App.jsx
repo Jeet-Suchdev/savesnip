@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -13,14 +14,8 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100vh',
-        color: 'var(--text-primary)'
-      }}>
-        Loading...
+      <div className="flex items-center justify-center h-screen bg-background text-zinc-400">
+        <div className="animate-pulse">Loading SaveSnip...</div>
       </div>
     );
   }
@@ -29,47 +24,36 @@ function ProtectedRoute({ children }) {
 }
 
 // Public route wrapper (redirect to dashboard if already authenticated)
-function PublicRoute({ children }) {
+function PublicAuthRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
 
-  if (loading) {
-    return (
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100vh',
-        color: 'var(--text-primary)'
-      }}>
-        Loading...
-      </div>
-    );
-  }
+  if (loading) return null;
 
-  return !isAuthenticated ? children : <Navigate to="/" replace />;
+  return !isAuthenticated ? children : <Navigate to="/dashboard" replace />;
 }
 
 function AppRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route
         path="/login"
         element={
-          <PublicRoute>
+          <PublicAuthRoute>
             <Login />
-          </PublicRoute>
+          </PublicAuthRoute>
         }
       />
       <Route
         path="/register"
         element={
-          <PublicRoute>
+          <PublicAuthRoute>
             <Register />
-          </PublicRoute>
+          </PublicAuthRoute>
         }
       />
       <Route
-        path="/"
+        path="/dashboard"
         element={
           <ProtectedRoute>
             <Dashboard />

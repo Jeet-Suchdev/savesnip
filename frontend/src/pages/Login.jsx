@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import './Auth.css';
+import { Mail, Lock, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -19,7 +20,7 @@ export default function Login() {
     const result = await login(email, password);
     
     if (result.success) {
-      navigate('/');
+      navigate('/dashboard');
     } else {
       setError(result.error);
     }
@@ -28,47 +29,85 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-box">
-        <h1>SaveSnip</h1>
-        <h2>Welcome Back</h2>
-        <p className="subtitle">Sign in to access your code snippets</p>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background Ambience */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-accent/20 rounded-full blur-[100px] pointer-events-none" />
 
-        {error && <div className="error-message">{error}</div>}
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+        className="w-full max-w-md bg-surface/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl relative z-10"
+      >
+        <div className="text-center mb-8">
+          <Link to="/" className="inline-block text-2xl font-bold tracking-tight bg-gradient-brand bg-clip-text text-transparent mb-2">
+            SaveSnip
+          </Link>
+          <h2 className="text-xl font-semibold text-white">Welcome back</h2>
+          <p className="text-zinc-400 text-sm mt-1">Enter your details to access your account</p>
+        </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              autoFocus
-            />
+        {error && (
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 mb-6 flex items-center gap-2 text-red-500 text-sm"
+          >
+            <AlertCircle className="w-4 h-4" />
+            {error}
+          </motion.div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-zinc-400 uppercase tracking-wider ml-1">Email</label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-2.5 w-5 h-5 text-zinc-500" />
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input-field pl-10 bg-background/50 border-white/10 focus:border-primary/50"
+                placeholder="name@example.com"
+                required
+                autoFocus
+              />
+            </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-zinc-400 uppercase tracking-wider ml-1">Password</label>
+            <div className="relative">
+              <Lock className="absolute left-3 top-2.5 w-5 h-5 text-zinc-500" />
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input-field pl-10 bg-background/50 border-white/10 focus:border-primary/50"
+                placeholder="••••••••"
+                required
+              />
+            </div>
           </div>
 
-          <button type="submit" disabled={loading} className="btn-primary">
-            {loading ? 'Signing in...' : 'Sign In'}
+          <button 
+            type="submit" 
+            disabled={loading} 
+            className="w-full btn-primary flex items-center justify-center gap-2 py-2.5 mt-2"
+          >
+            {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Sign In'}
+            {!loading && <ArrowRight className="w-4 h-4" />}
           </button>
         </form>
 
-        <p className="auth-footer">
-          Don't have an account? <Link to="/register">Sign up</Link>
-        </p>
-      </div>
+        <div className="mt-6 text-center text-sm text-zinc-500">
+          Don't have an account?{' '}
+          <Link to="/register" className="text-primary hover:text-primary-hover font-medium transition-colors">
+            Sign up
+          </Link>
+        </div>
+      </motion.div>
     </div>
   );
 }
