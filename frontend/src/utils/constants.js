@@ -1,0 +1,30 @@
+export const SUPPORTED_LANGUAGES = [
+  'javascript',
+  'typescript',
+  'python',
+  'java',
+  'csharp',
+  'cpp',
+  'c',
+  'go',
+  'rust',
+  'php',
+  'ruby',
+  'swift',
+  'kotlin',
+  'html',
+  'css',
+  'scss',
+  'json',
+  'yaml',
+  'sql',
+  'markdown',
+  'bash',
+  'shell',
+  'powershell',
+  'xml',
+  'dockerfile',
+  'plaintext'
+];
+
+export const DEFAULT_LANGUAGE = 'javascript';
